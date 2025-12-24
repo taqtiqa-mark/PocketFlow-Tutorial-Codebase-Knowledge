@@ -20,6 +20,7 @@ __pycache__/
 .env.production
 
 # Python virtual environments
+.python_venv/
 .venv/
 venv/
 
@@ -100,6 +101,7 @@ llm_cache.json
 
 # Output files
 output/
+tutorials/
 
 # uv manage
 pyproject.toml

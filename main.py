@@ -56,6 +56,8 @@ def main():
     parser.add_argument("--no-cache", action="store_true", help="Disable LLM response caching (default: caching enabled)")
     # Add max_abstraction_num parameter to control the number of abstractions
     parser.add_argument("--max-abstractions", type=int, default=10, help="Maximum number of abstractions to identify (default: 10)")
+    # Add include-tests to control appendix depth
+    parser.add_argument("--include-tests", action="store_true", default=True, help="Include test-related content in appendix (default: True)")
 
     args = parser.parse_args()
 
@@ -88,17 +90,23 @@ def main():
         # Add max_abstraction_num parameter
         "max_abstraction_num": args.max_abstractions,
 
+        # Add include-tests
+        "include_tests": args.include_tests,
+
         # Outputs will be populated by the nodes
         "files": [],
         "abstractions": [],
         "relationships": {},
         "chapter_order": [],
         "chapters": [],
+        "intro_content": None,
+        "capstone_content": None,
+        "appendix_content": None,
         "final_output_dir": None
     }
 
     # Display starting message with repository/directory and language
-    print(f"Starting tutorial generation for: {args.repo or args.dir} in {args.language.capitalize()} language")
+    print(f"Starting tutorial generation for: {args.repo or args.dir} in {args.language.capitalize()} language, including intro, capstone, and appendix.")
     print(f"LLM caching: {'Disabled' if args.no_cache else 'Enabled'}")
 
     # Create the flow instance
